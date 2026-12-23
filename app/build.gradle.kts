@@ -72,7 +72,13 @@ android {
     resources {
       excludes += "/META-INF/{AL2.0,LGPL2.1}"
       excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
-      excludes += setOf("**/libsignal_jni_testing.so", "**/*.dylib", "*.dylib")
+      excludes += setOf(
+        "**/libsignal_jni_testing.so",
+        "**/*.dylib",
+        "*.dylib",
+        "**/*.dll",
+        "*.dll"
+      )
     }
   }
   buildFeatures {
