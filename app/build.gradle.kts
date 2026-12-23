@@ -13,17 +13,20 @@ android {
   compileSdk { version = release(37) { minorApiLevel = 0 } }
 
   defaultConfig {
-    applicationId = "com.aistudio.gerehmesh.kxvqrz"
+    applicationId = "com.gereh.mesh"
     minSdk = 24
     targetSdk = 37
     versionCode = 1
     versionName = "1.0"
 
+    ndk {
+      abiFilters += listOf("arm64-v8a")
+    }
+
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
-  // Do not remove or modify these signingConfigs. They are necessary for building, installing,
-  // and updating Android apps in AI Studio.
+  // Release signing is read from KEYSTORE_PATH, STORE_PASSWORD and KEY_PASSWORD.
   signingConfigs {
     create("release") {
       val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
@@ -45,13 +48,9 @@ android {
       isCrunchPngs = false
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
       signingConfig = signingConfigs.getByName("release")
     }
     debug {
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
     }
   }
@@ -61,9 +60,19 @@ android {
     targetCompatibility = JavaVersion.VERSION_17
   }
   packaging {
+    jniLibs {
+      excludes += setOf(
+        "**/libsignal_jni_testing.so",
+        "**/*.dylib",
+        "*.dylib",
+        "**/*.dll",
+        "*.dll"
+      )
+    }
     resources {
       excludes += "/META-INF/{AL2.0,LGPL2.1}"
       excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+      excludes += setOf("**/libsignal_jni_testing.so", "**/*.dylib", "*.dylib")
     }
   }
   buildFeatures {

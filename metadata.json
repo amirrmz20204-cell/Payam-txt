@@ -2,5 +2,5 @@
   "name": "گره",
   "description": "پیام‌رسان کاملاً بدون سرور، رمزگذاری‌شده و همتا به همتا با بلوتوث مش چندگامی، Nostr (NIP-17/NIP-44 v2)، مسیریابی Tor و ذخیره‌سازی رمزگذاری‌شده محلی.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }
