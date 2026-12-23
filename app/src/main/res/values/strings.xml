@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">گره</string>
+    <string name="app_tagline">پیام‌رسان همتا به همتا، بدون سرور</string>
+    <string name="mesh_service_channel_name">شبکه بلوتوث مش گره</string>
+    <string name="mesh_service_channel_desc">اعلان دائمی برای رله چندگامی بسته‌های رمزگذاری‌شده در بلوتوث مش</string>
+    <string name="mesh_service_notification_title">گره مش فعال است</string>
+    <string name="mesh_service_notification_text">آماده رله چندگامی رمزگذاری‌شده (حداکثر ۷ گام)</string>
+    <string name="mesh_service_action_stop">توقف</string>
+    <string name="nav_chats">گفتگوها</string>
+    <string name="nav_relays">شبکه و رله</string>
+    <string name="nav_security">امنیت</string>
+    <string name="transport_auto">خودکار</string>
+    <string name="transport_ble">بلوتوث مش</string>
+    <string name="transport_nostr">Nostr</string>
+    <string name="panic_wipe_title">پاک‌سازی اضطراری</string>
+    <string name="panic_wipe_desc">با سه بار لمس سریع، تمام کلیدها، پیام‌ها و وضعیت شبکه فوراً نابود می‌شوند.</string>
+</resources>
